@@ -1,0 +1,21 @@
+import express from "express"
+import dotenv from "dotenv"
+import connectDB from "./db/db.config.js"
+dotenv.config()
+
+const app = express()
+const PORT = 3000
+connectDB(process.env.MONGODB_URL)
+
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: 200,
+        health: true,
+        success: true
+    })
+})
+
+
+app.listen(PORT, () => {
+    console.log("Server is running on PORT: " + PORT)
+})
