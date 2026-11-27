@@ -29,7 +29,6 @@ app.get("/", (req, res) => {
     })
 })
 
-// Content Pillars API
 app.use("/api/content-pillars", contentPillarRoutes)
 
 app.listen(PORT, () => {

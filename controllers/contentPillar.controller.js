@@ -18,11 +18,8 @@ export const generateContentPillars = async (req, res) => {
             })
         }
 
-        // Generate content strategy using AI
         const generatedContent =
             await generateContentWithAI(userInfo)
-
-        // Save generated result in MongoDB
         const savedContent = await ContentPillar.create({
             userInfo,
             ...generatedContent
