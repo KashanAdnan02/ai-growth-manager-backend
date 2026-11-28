@@ -6,6 +6,7 @@ import connectDB from "./db/db.config.js"
 import contentPillarRoutes from "./routes/contentPillar.routes.js"
 import router from "./routes/authRouter.js"
 import workspaceRoutes from "./routes/workspace.routes.js";
+import authRoutes from "./routes/authRoutes.js"
 
 
 dotenv.config()
