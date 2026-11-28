@@ -1,9 +1,13 @@
 import dotenv from "dotenv"
+import cookieParser from "cookie-parser"
+import connectDB from "./db/db.config.js"
+import router from "./routes/authRouter.js"
+
+
 dotenv.config()
 
 import express from "express"
 import workspaceRoutes from "./routes/workspace.routes.js";
-import connectDB from "./db/db.config.js"
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -11,6 +15,9 @@ const PORT = process.env.PORT || 3000
 app.use(express.json())
 connectDB(process.env.MONGODB_URL)
 
+app.use(cookieParser())
+
+// Existing Routes
 app.get("/health", (req, res) => {
     res.status(200).json({
         status: 200,
@@ -28,6 +35,8 @@ app.get("/", (req, res) => {
 })
 
 app.use("/api/workspaces", workspaceRoutes);
+// Auth Routes
+app.use("/api/auth", router)
 
 app.listen(PORT, () => {
     console.log("Server is running on PORT: " + PORT)
