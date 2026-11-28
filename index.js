@@ -1,18 +1,22 @@
+
+import express from "express"
 import dotenv from "dotenv"
 import cookieParser from "cookie-parser"
 import connectDB from "./db/db.config.js"
+import contentPillarRoutes from "./routes/contentPillar.routes.js"
 import router from "./routes/authRouter.js"
+import workspaceRoutes from "./routes/workspace.routes.js";
 
 
 dotenv.config()
 
-import express from "express"
-import workspaceRoutes from "./routes/workspace.routes.js";
 
 const app = express()
-const PORT = process.env.PORT || 3000
 
+
+const PORT = process.env.PORT || 3000
 app.use(express.json())
+
 connectDB(process.env.MONGODB_URL)
 
 app.use(cookieParser())
@@ -34,6 +38,7 @@ app.get("/", (req, res) => {
     })
 })
 
+app.use("/api/content-pillars", contentPillarRoutes)
 app.use("/api/workspaces", workspaceRoutes);
 // Auth Routes
 app.use("/api/auth", router)
