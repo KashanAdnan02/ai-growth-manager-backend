@@ -3,6 +3,12 @@ import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 
 const userSchema = new mongoose.Schema({
+   
+    name: {
+      type: String,
+      required: [true, 'Name is required'],
+      trim: true,
+    },
   email: { 
     type: String, 
     required: true, 
@@ -19,6 +25,9 @@ const userSchema = new mongoose.Schema({
   resetPasswordExpire: Date,
 }, { timestamps: true });
 
+userSchema.methods.matchPassword = async function (enteredPassword) {
+  return await bcrypt.compare(enteredPassword, this.password);
+};
 // Password hashing middleware
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();
@@ -41,3 +50,8 @@ userSchema.methods.getResetPasswordToken = function () {
 };
 
 export default mongoose.model('User', userSchema);
+
+
+
+
+

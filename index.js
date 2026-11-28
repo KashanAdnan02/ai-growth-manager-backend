@@ -1,26 +1,28 @@
-import dotenv from "dotenv"
-dotenv.config() // Must be at the very top
 
-import dns from "dns"
 import express from "express"
+import dotenv from "dotenv"
+import cookieParser from "cookie-parser"
 import connectDB from "./db/db.config.js"
+import contentPillarRoutes from "./routes/contentPillar.routes.js"
+import router from "./routes/authRouter.js"
+import workspaceRoutes from "./routes/workspace.routes.js";
 import authRoutes from "./routes/authRoutes.js"
 
+
+dotenv.config()
+
+
 const app = express()
+
+
 const PORT = process.env.PORT || 3000
-
-// DNS Fix for MongoDB Atlas timeout issues
-dns.setServers(["8.8.8.8", "8.8.4.4"])
-
-// Middleware to parse JSON
 app.use(express.json())
 
-// Connect to Real MongoDB Database
 connectDB(process.env.MONGODB_URL)
 
-// Routes Mount
-app.use("/api/auth", authRoutes)
+app.use(cookieParser())
 
+// Existing Routes
 app.get("/health", (req, res) => {
     res.status(200).json({
         status: 200,
@@ -29,6 +31,19 @@ app.get("/health", (req, res) => {
     })
 })
 
+app.get("/", (req, res) => {
+    res.status(200).json({
+        data: {
+            user: "abdullah@gmail.com"
+        }
+    })
+})
+
+app.use("/api/content-pillars", contentPillarRoutes)
+app.use("/api/workspaces", workspaceRoutes);
+// Auth Routes
+app.use("/api/auth", router)
+
 app.listen(PORT, () => {
-    console.log(`🚀 Server is running on port: ${PORT}`)
+    console.log("Server is running on PORT: " + PORT)
 })
