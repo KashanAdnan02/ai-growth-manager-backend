@@ -1,0 +1,6 @@
+.text-link { color: var(--blue); font-weight: 600; font-size: 0.71rem; }
+.text-link:hover { text-decoration: underline; }
+
+@media (max-width: 599px) {
+  .text-link { font-size: 0.875rem; }
+}

@@ -1,0 +1,60 @@
+.login-form { width: 100%; max-width: 20.125rem; }
+
+.login-form__title {
+  font-weight: 700;
+  font-size: 1.5625rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.login-form__sub {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.login-form__fields {
+  margin-top: 1.5rem;
+  display: flex; flex-direction: column; gap: 0.9375rem;
+}
+
+.login-form__options {
+  margin-top: 1.4375rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.5rem 0.75rem;
+}
+
+.login-form__error {
+  margin-top: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #fef3f2; color: var(--danger);
+  font-size: 0.72rem; line-height: 1.4;
+}
+
+.login-form__submit { margin-top: 1.375rem; }
+
+.login-form__alt {
+  margin-top: 1.375rem; text-align: center;
+  font-size: 0.7rem; line-height: 1.5; color: var(--muted);
+}
+.login-form__alt .text-link { font-size: 0.7rem; margin-left: 0.15rem; white-space: nowrap; }
+
+/* Tablet & phone: form vertically center rehta hai logo ke neeche */
+@media (max-width: 899px) {
+  .login-form { margin-block: auto; }
+}
+
+/* Phones */
+@media (max-width: 599px) {
+  .login-form__title { font-size: 1.75rem; }
+  .login-form__sub { font-size: 0.9375rem; }
+  .login-form__error { font-size: 0.875rem; }
+  .login-form__alt,
+  .login-form__alt .text-link { font-size: 0.875rem; }
+}
+
+/* Bohot chhoti screens (300px) */
+@media (max-width: 340px) {
+  .login-form__title { font-size: 1.5rem; }
+}

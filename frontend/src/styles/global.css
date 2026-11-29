@@ -1,0 +1,45 @@
+/* =========================================================
+   Global styles: design tokens, reset, fluid root font-size.
+   Design 1169px par bana hai (1rem = 16px). Saari sizes rem mein
+   hain, is liye root font-size badalne se poora UI scale hota hai.
+   ========================================================= */
+
+:root {
+  --blue: #2f5bff;
+  --blue-hover: #2450f0;
+  --ink: #0d1117;
+  --dark: #0c1017;
+  --card: #141922;
+  --card-line: #232a36;
+  --muted: #5d6573;
+  --line: #dde1e8;
+  --danger: #d92d20;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+/* 16px 1600px tak, phir 4K (3840px) par 40px tak smoothly barhta hai */
+html {
+  font-size: clamp(16px, calc(16px + (100vw - 1600px) * 0.0107), 40px);
+}
+
+/* Large tablet: thora bara text */
+@media (min-width: 600px) and (max-width: 899px) {
+  html { font-size: 19px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input { font: inherit; color: inherit; }
+a { text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

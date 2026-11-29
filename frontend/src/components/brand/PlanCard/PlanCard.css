@@ -1,0 +1,26 @@
+.plan-card {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 0.875rem;
+  padding: 0 1rem 0.5rem;
+}
+.plan-card__head {
+  height: 2.4rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.plan-card__title { font-size: 0.7rem; font-weight: 600; }
+.plan-card__tag { font-size: 0.65rem; color: #8d95a5; }
+
+.plan-card__row {
+  min-height: 2.45rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.5rem;
+  border-top: 1px solid var(--card-line);
+}
+.plan-card__text {
+  display: flex; gap: 0.5rem; min-width: 0;
+  font-size: 0.6875rem; color: #a9b0bd;
+  white-space: nowrap; overflow: hidden;
+}
+.plan-card__text strong { color: #fff; font-weight: 600; }
+.plan-card__text span { overflow: hidden; text-overflow: ellipsis; }

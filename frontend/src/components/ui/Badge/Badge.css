@@ -1,0 +1,10 @@
+.badge {
+  flex: none;
+  height: 1.1875rem; padding: 0 0.5rem;
+  display: inline-flex; align-items: center;
+  border-radius: 0.5rem;
+  font-size: 0.625rem; font-weight: 600; white-space: nowrap;
+}
+.badge--success { background: #dff3e6; color: #1d6a3c; }
+.badge--warning { background: #fde6d5; color: #9a3b0a; }
+.badge--neutral { background: #e8ebf0; color: #2b3340; }
