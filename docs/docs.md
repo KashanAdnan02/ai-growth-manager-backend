@@ -1,3 +1,5 @@
+https://www.figma.com/design/Hb3lYqRZkuS7r4zTUdeRxA/AI-Growth-Manager-%E2%80%94-App-Screens?node-id=0-1&t=uZRIZHFXT8cIXZ8q-1
+
 STATEMENT OF WORK
 AI Growth Manager
 AI-Powered Personal Branding & Startup Growth Automation Platform
