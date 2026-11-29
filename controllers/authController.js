@@ -8,7 +8,7 @@ import jwt from 'jsonwebtoken';
 export const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
-    
+
     if (!email) {
       return res.status(400).json({ success: false, message: 'Please provide an email address' });
     }
@@ -34,24 +34,26 @@ export const forgotPassword = async (req, res) => {
 
     try {
       await sendEmail({ email: user.email, subject: 'Password Reset Token', html });
-      res.status(200).json({ 
-        success: true, 
-        message: 'Password reset link sent to email successfully!' 
+      res.status(200).json({
+        success: true,
+        message: 'Password reset link sent to email successfully!'
       });
     } catch (emailError) {
       // Agar email fail ho jaye to database se token revert kar dein
       user.resetPasswordToken = undefined;
       user.resetPasswordExpire = undefined;
       await user.save({ validateBeforeSave: false });
-      
-      return res.status(500).json({ 
-        success: false, 
+
+      return res.status(500).json({
+        success: false,
         message: 'Email could not be sent. Please check email configuration.',
-        error: emailError.message 
+        error: emailError.message
       });
     }
-
-
+  } catch (err) {
+    console.log("error:", err)
+  }
+}
 const sendTokenResponse = (user, statusCode, res, message) => {
   const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRE || '7d',
@@ -127,47 +129,48 @@ export const resetPassword = async (req, res) => {
     user.resetPasswordExpire = undefined;
     await user.save();
 
-    res.status(200).json({ 
-      success: true, 
-      message: 'Password reset successful! You can now login with your new password.' 
-    });
-
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-export const loginUser = async (req, res) => {
-  try {
-    const { email, password } = req.body;
-
-    if (!email || !password) {
-      return res.status(400).json({ success: false, message: 'Please provide email and password' });
-    }
-
-    const user = await User.findOne({ email }).select('+password');
-    if (!user) {
-      return res.status(401).json({ success: false, message: 'Invalid email or password' });
-    }
-
-    const isMatch = await user.matchPassword(password);
-    if (!isMatch) {
-      return res.status(401).json({ success: false, message: 'Invalid email or password' });
-    }
-
-    sendTokenResponse(user, 200, res, 'Login successful');
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-};
-
-export const logoutUser = (req, res) => {
-  res
-    .cookie('token', '', {
-      httpOnly: true,
-      expires: new Date(0),
-    })
-    .status(200)
-    .json({
+    res.status(200).json({
       success: true,
-      message: 'Logged out successfully',
+      message: 'Password reset successful! You can now login with your new password.'
     });
-};
+
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+}
+  export const loginUser = async (req, res) => {
+    try {
+      const { email, password } = req.body;
+
+      if (!email || !password) {
+        return res.status(400).json({ success: false, message: 'Please provide email and password' });
+      }
+
+      const user = await User.findOne({ email }).select('+password');
+      if (!user) {
+        return res.status(401).json({ success: false, message: 'Invalid email or password' });
+      }
+
+      const isMatch = await user.matchPassword(password);
+      if (!isMatch) {
+        return res.status(401).json({ success: false, message: 'Invalid email or password' });
+      }
+
+      sendTokenResponse(user, 200, res, 'Login successful');
+    } catch (error) {
+      res.status(500).json({ success: false, message: error.message });
+    }
+  };
+
+  export const logoutUser = (req, res) => {
+    res
+      .cookie('token', '', {
+        httpOnly: true,
+        expires: new Date(0),
+      })
+      .status(200)
+      .json({
+        success: true,
+        message: 'Logged out successfully',
+      });
+  };
