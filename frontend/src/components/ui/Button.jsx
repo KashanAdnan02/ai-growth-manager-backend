@@ -1,9 +1,9 @@
-
 const buttonVariants = {
   primary: "bg-primary text-white hover:opacity-90",
   secondary: "bg-secondary text-white hover:opacity-90",
   outline: "border border-border bg-transparent text-text hover:bg-surface",
   ghost: "bg-transparent text-text hover:bg-surface",
+
 };
 
 const buttonSizes = {
