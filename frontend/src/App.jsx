@@ -1,6 +1,8 @@
 import { ROUTES } from "./app/config/routes";
 import { RouterProvider } from "./app/router/RouterProvider";
 import { useRouter } from "./app/router/routerContext";
+import LandingPage from "./features/marketing/pages/LandingPage";
+import PricingPage from "./features/marketing/pages/PricingPage";
 import LoginPage from "./features/auth/pages/LoginPage";
 import RegisterPage from "./features/auth/pages/RegisterPage";
 import ForgotPasswordPage from "./features/auth/pages/ForgotPasswordPage";
@@ -22,7 +24,8 @@ import SettingsPage from "./features/settings/pages/SettingsPage";
 import AdminPage from "./features/admin/pages/AdminPage";
 
 const ROUTE_MAP = {
-  [ROUTES.ROOT]: DashboardPage,
+  [ROUTES.ROOT]: LandingPage,
+  [ROUTES.PRICING]: PricingPage,
   [ROUTES.AUTH.LOGIN]: LoginPage,
   [ROUTES.AUTH.REGISTER]: RegisterPage,
   [ROUTES.AUTH.FORGOT_PASSWORD]: ForgotPasswordPage,
@@ -46,7 +49,8 @@ const ROUTE_MAP = {
 
 function AppRoutes() {
   const { pathname } = useRouter();
-  const PageComponent = ROUTE_MAP[pathname] || DashboardPage;
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const PageComponent = ROUTE_MAP[normalizedPath] || LandingPage;
   return <PageComponent />;
 }
 

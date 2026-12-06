@@ -4,6 +4,7 @@
  */
 export const ROUTES = {
   ROOT: '/',
+  PRICING: '/pricing',
   AUTH: {
     LOGIN: '/auth/login',
     REGISTER: '/auth/register',
