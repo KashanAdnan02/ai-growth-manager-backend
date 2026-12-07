@@ -21,6 +21,7 @@ export const generateContentPillars = async (req, res) => {
         const generatedContent =
             await generateContentWithAI(userInfo)
         const savedContent = await ContentPillar.create({
+            userId: req.user._id,
             userInfo,
             ...generatedContent
         })
@@ -44,7 +45,10 @@ export const generateContentPillars = async (req, res) => {
 
 export const getContentPillars = async (req, res) => {
     try {
-        const content = await ContentPillar.findById(req.params.id)
+        const content = await ContentPillar.findOne({
+            _id: req.params.id,
+            userId: req.user._id
+        })
 
         if (!content) {
             return res.status(404).json({

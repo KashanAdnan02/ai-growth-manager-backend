@@ -1,4 +1,3 @@
-
 import express from "express"
 
 import {
@@ -6,10 +5,12 @@ import {
     getContentPillars
 } from "../controllers/contentPillar.controller.js"
 
+import { protect } from "../middleware/authMiddleware.js"
+
 const router = express.Router()
 
-router.post("/generate", generateContentPillars)
+router.post("/generate", protect, generateContentPillars)
 
-router.get("/:id", getContentPillars)
+router.get("/:id", protect, getContentPillars)
 
 export default router
