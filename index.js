@@ -7,6 +7,7 @@ import contentPillarRoutes from "./routes/contentPillar.routes.js"
 import router from "./routes/authRouter.js"
 import workspaceRoutes from "./routes/workspace.routes.js";
 import authRoutes from "./routes/authRoutes.js"
+import researchRoutes from "./routes/researchRoute.js";
 
 
 dotenv.config()
@@ -41,8 +42,8 @@ app.get("/", (req, res) => {
 
 app.use("/api/content-pillars", contentPillarRoutes)
 app.use("/api/workspaces", workspaceRoutes);
-// Auth Routes
 app.use("/api/auth", router)
+app.use("/api/research", researchRoutes);
 
 app.listen(PORT, () => {
     console.log("Server is running on PORT: " + PORT)
